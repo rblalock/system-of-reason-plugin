@@ -4,7 +4,7 @@ description: Saves and finds notes in the person's System of Reason account so a
 license: MIT
 compatibility: Needs the System of Reason MCP server (https://systemofreason.com/mcp) connected in the agent. Works in any agent that loads Agent Skills.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   homepage: "https://systemofreason.com"
 ---
 
@@ -29,19 +29,21 @@ If no System of Reason tools are available, the connector isn't set up in this a
 
 ## Where notes live
 
-The default is the table `notes` in the default database of the project `memory`. If the person's own instructions name a different project or database for notes, use that one.
+Always discover the person's existing notes database first instead of assuming a location:
 
-To check that the table exists, call `sql_read` with `op: "describe"` and `project: "memory"`. If there's no `notes` table, create it with the statement in [references/schema.md](references/schema.md), but only at the moment of a first save. Never create anything just to look.
+1. Call `my_stuff` with no project filter and check `defaults.notes` (older accounts often keep notes in `project: "shared"`, `database: "memory"`; new accounts use `project: "memory"`, `database: "default"` only when no notes database exists yet).
+2. Call `sql_read` with `op: "notes_status"` on that database to check compatibility without writing.
+3. If several notes databases exist, ask the person which one to use. Never move or copy existing notes to a different project or database.
+4. Only when the person confirms a first save (or asks to adopt an existing notes table), call `sql_write` with `op: "notes_setup"` (`target_version: 1`) on that database.
 
 ## Looking things up
 
 Look up when the person asks about earlier work, decisions, lessons or status, or when their own instructions ask you to check notes before starting work.
 
-1. Pick two or three keywords from the request, including likely synonyms.
-2. Run the lookup query in [references/queries.md](references/queries.md), one keyword per `?` group. Live notes only, newest first, at most 20 rows.
-3. If nothing matches, try one broader keyword, then say plainly that nothing was found.
-4. Report what you found with each note's id and date. Show dates in the person's time zone (stored times are UTC). Point out a `status` note older than about 30 days, since it may be out of date.
-5. Use what you found as background for the work. Don't paste whole notes back unless asked.
+1. Use `sql_read` with `op: "notes_list"` (optional `q` search, `topic`, `kind`, `limit`, `before_id`) to read live notes newest first, and `op: "notes_get"` (`id`) to read one note (including superseded versions).
+2. If nothing matches a narrow search, try one broader keyword or list recent notes for that `topic`, then say plainly if nothing was found.
+3. Report what you found with each note's id and date. Show dates in the person's time zone (stored times are UTC). Point out a `status` note older than about 30 days, since it may be out of date.
+4. Use what you found as background for the work. Don't paste whole notes back unless asked.
 
 ## Saving
 
@@ -51,24 +53,24 @@ You may offer, without saving, when a decision gets made, a hard problem gets so
 
 Before writing:
 
-1. Search for live notes with the same subject keywords. If one already says the same thing, don't add another; tell the person it's already saved. If the new note changes an old one, supersede it (below).
+1. Search live notes with `notes_list` (`q` or `topic`). If one already says the same thing, don't add another; tell the person it's already saved. If the new note updates an old one, pass `replaces: <old_id>` to supersede it atomically.
 2. Write the note so it makes sense to a different app months from now with none of this chat:
+   - `request_id`: unique idempotency key for this save (reused only on retries of the exact same save).
+   - `agent`: the app you are running in, such as `claude-code`, `codex`, `chatgpt`, `cursor` or `devin-cli`.
+   - `kind`: `decision`, `fact`, `lesson`, `status`, `preference`, `artifact` or `moment`.
+   - `topic`: the workstream or project it belongs to, in a few words, or `general`.
    - `subject`: specific, at most about 80 characters. "Chose Postgres over DynamoDB for billing", not "Database decision".
    - `body`: one to five sentences. Say what and why. Use absolute dates such as 2026-03-14, never "today" or "next week".
-   - `kind`: one of the kinds in [references/schema.md](references/schema.md).
-   - `topic`: the workstream or project it belongs to, in a few words, or `general`.
-   - `source`: a link, file path or ticket id where the detail lives, if there is one.
-   - `tags`: a few comma-separated keywords to help later searches.
-   - `agent`: the app you are running in, such as `claude-code`, `chatgpt` or `cursor`.
-3. Run the insert from [references/queries.md](references/queries.md) with params. Never paste the person's text into the SQL string itself.
+   - `source`, `artifact_ref`, `tags`: optional link/path/ticket id, artifact file path, and comma-separated keywords.
+3. Call `sql_write` with `op: "notes_save"` on the discovered notes database (`project` and `database`).
 4. Confirm in one line: "Saved note 42: Chose Postgres over DynamoDB for billing."
 
-For anything longer than a few paragraphs (a plan, a report, a transcript summary), ask before saving it as a file with `files_write` in the same project, under `notes/<YYYY>/<MM>/<short-name>.md`. Then save a short note whose `artifact_ref` is that path.
+For anything longer than a few paragraphs (a plan, a report, a transcript summary), ask before saving it as a file with `files_write` in the repo/project's artifact space, then save a short note whose `artifact_ref` points to that file.
 
 ## Correcting and forgetting
 
-- **Correct:** run the supersede batch in [references/queries.md](references/queries.md). It adds the new note and points the old one at it in one all-or-nothing step.
-- **Forget:** only when the person asks. Show the matching rows first, confirm which ids, then delete them. Tell them a deleted note can be brought back for 7 days with System of Reason's `restore` (it rolls the whole database back, so mention that it also undoes later saves).
+- **Correct:** call `sql_write` with `op: "notes_save"` and `replaces: <old_id>`. It adds the new note and marks the old one superseded in one atomic step.
+- **Forget:** only when the person asks. Show the matching rows first, confirm which ids, then call `sql_write` with `op: "notes_forget"` (`id`). Tell them a deleted note can be brought back for 7 days with System of Reason's `restore` (it rolls the whole database back, so mention that it also undoes later saves).
 
 ## Gotchas
 

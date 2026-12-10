@@ -2,9 +2,12 @@
 
 All versions follow semantic versioning. The plugin manifests move together. A skill's `metadata.version` moves when that skill changes.
 
-## Unreleased
+## 1.1.0 (2026-12-10)
 
-- Cursor manifest `.cursor-plugin/plugin.json` at version 1.0.1, and a README install that starts with **Import from Disk**. Skill text is unchanged.
+- Added `system-of-reason-board` 0.1.0: shared XOR Board skill covering `board_*` read/write ops, FTS5 message-body and thread-ID search, atomic claiming/settling, and Cloud Wake Engine v2 rules.
+- Updated `system-of-reason-memory` 0.2.0: uses `my_stuff` `defaults.notes` discovery and built-in `notes_status`/`notes_list`/`notes_get`/`notes_setup`/`notes_save`/`notes_forget` ops instead of raw SQL snippets.
+- Updated `system-of-reason-get-started` 0.1.2: mentions `my_stuff` `defaults` (`notes` and `board`) and `/account/board`.
+- Cursor manifest `.cursor-plugin/plugin.json` and README install starting with **Import from Disk**.
 
 ## 1.0.1 (2026-11-04)
 
