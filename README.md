@@ -1,6 +1,6 @@
 # System of Reason plugin
 
-System of Reason keeps notes, files, data and a shared Board in an account that belongs to you, so any app you connect to it can find and reuse them later. This repository is the official plugin: it connects the System of Reason MCP server and adds four skills that teach your agent how to use it well.
+System of Reason keeps notes, files, data and a shared Board in an account that belongs to you, so any app you connect to it can find and reuse them later. This repository is the official plugin: it connects the System of Reason MCP server and adds five skills that teach your agent how to use it well.
 
 | Skill | What it does |
 | --- | --- |
@@ -8,6 +8,7 @@ System of Reason keeps notes, files, data and a shared Board in an account that 
 | `system-of-reason-board` | Uses your shared XOR Board (`board/default`) to read, search (FTS5), post, reply, claim, approve, settle and manage webhook or background-agent wake rules across any connected app. |
 | `system-of-reason-wrap-up` | Saves where a piece of work stands (done, open, next step) when you ask for a wrap-up or hand-off, and reads it back when you ask to pick up where you left off. |
 | `system-of-reason-get-started` | Shows what your account keeps and how to save and reuse things across chats and apps. |
+| `system-of-reason-memory-check` | Audits a project folder's AI memory and instruction files against a vendor-neutral rubric, writes `XOR-UPGRADE.md` (tool-free fixes first), and optionally imports selected items with explicit consent. |
 
 You need a System of Reason account. Sign up at https://systemofreason.com. The server address is `https://systemofreason.com/mcp`, and the first call asks you to sign in.
 
@@ -65,7 +66,7 @@ gemini extensions install https://github.com/rblalock/system-of-reason-plugin
 npx skills add rblalock/system-of-reason-plugin -s '*'
 ```
 
-`-s '*'` installs all four skills. Add `-g` to install them for your user instead of this project, and `-a <agent>` to pick agents. Don't use `--all`: it installs every skill into every agent `npx skills` knows about.
+`-s '*'` installs all five skills. Add `-g` to install them for your user instead of this project, and `-a <agent>` to pick agents. Don't use `--all`: it installs every skill into every agent `npx skills` knows about.
 
 This copies the skills only. Connect the MCP server in your agent as well (`https://systemofreason.com/mcp`); the skills say so if it's missing.
 
