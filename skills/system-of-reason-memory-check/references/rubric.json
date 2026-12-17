@@ -136,7 +136,7 @@
   "self_assessment": {
     "subject": "XOR (System of Reason)",
     "checked_date": "2026-12-16",
-    "total": 24,
+    "total": 25,
     "tier": "substrate",
     "scores": {
       "reach_across_apps": 3,
@@ -145,7 +145,7 @@
       "freshness": 2,
       "correction_history": 3,
       "work_without_chat": 3,
-      "agent_handoffs": 2,
+      "agent_handoffs": 3,
       "ownership_exit": 3,
       "safety": 2
     },
@@ -153,7 +153,8 @@
       "Accounts are single-owner today: sharing a live workspace with other people (beyond shared pages and comments) is not built yet.",
       "Deleting a source file or note does not automatically find and delete summaries or notes that were derived from it.",
       "Freshness review dates are surfaced on reads and in the web UI, rather than running an automatic review sweep out of the box.",
-      "Background agents reading saved notes across projects requires an explicit per-agent owner switch (off by default), and background-agent Board participation is still rolling out."
+      "Background agents in a project with a Board can read, post, reply, claim, renew, settle, and label threads under their own identity with loop guards, while approving proposals, deleting threads, canceling or reopening, and changing wake rules remain human-only.",
+      "Background-agent notes access is controlled by a per-agent owner switch (off by default, human-only) and is read-only (list and get; agents cannot save, replace, or forget saved notes)."
     ]
   }
 }
