@@ -1,0 +1,160 @@
+{
+  "version": "1.0.0",
+  "name": "Multi-AI memory and agent substrate maturity",
+  "how_to_use": "Score each of the nine questions from 0 to 3 based on what actually works in your setup today, then sum the points (0 to 27) to find your tier. A plain folder with version control can score full marks on provenance, correction history, and ownership.",
+  "tiers": [
+    {
+      "id": "scattered",
+      "name": "Scattered",
+      "min": 0,
+      "max": 6,
+      "summary": "Context lives inside individual chat windows and ad hoc copies. Switching tools means re-explaining decisions and files."
+    },
+    {
+      "id": "one-app",
+      "name": "One app's memory",
+      "min": 7,
+      "max": 13,
+      "summary": "One primary app or repository holds reliable context, but moving to another app or running work unattended still requires manual handoffs."
+    },
+    {
+      "id": "shared-notes",
+      "name": "Shared notes",
+      "min": 14,
+      "max": 20,
+      "summary": "Multiple connected apps read and write one durable store with history and clear ownership, though unattended workflows or cross-agent handoffs remain partial."
+    },
+    {
+      "id": "substrate",
+      "name": "A substrate",
+      "min": 21,
+      "max": 27,
+      "summary": "Every connected app, script, and unattended worker shares one auditable layer for memory, files, handoffs, and safe execution with clean export."
+    }
+  ],
+  "questions": [
+    {
+      "id": "reach_across_apps",
+      "title": "Reach across apps",
+      "question": "Can different AI apps and coding tools read and update the same memory without copy-pasting?",
+      "levels": [
+        { "score": 0, "label": "Siloed", "description": "Memory stays trapped inside each chat app; moving context requires manual copy and paste." },
+        { "score": 1, "label": "Single ecosystem", "description": "One app remembers across its own chats, or one local folder serves tools running on one machine." },
+        { "score": 2, "label": "Multi-client read", "description": "Several apps can read a shared store, but writing back or keeping formats aligned still takes manual steps." },
+        { "score": 3, "label": "Shared read and write", "description": "Desktop chat apps, coding agents, and scripts all read and write the same live store over standard protocols." }
+      ]
+    },
+    {
+      "id": "capture_when_decided",
+      "title": "Capture when decided",
+      "question": "Are decisions, preferences, and project status recorded when they happen instead of reconstructed later?",
+      "levels": [
+        { "score": 0, "label": "Unrecorded", "description": "Decisions remain buried in old chat transcripts until someone forgets and re-debates them." },
+        { "score": 1, "label": "Manual snapshots", "description": "Someone occasionally copies summaries into notes or docs at the end of a long session." },
+        { "score": 2, "label": "Prompted capture", "description": "Consistent prompts or conventions save decisions and status notes on demand with structured fields." },
+        { "score": 3, "label": "Routine structured capture", "description": "Decisions, lessons, and status updates are captured with stable subjects, topics, and idempotent retries as part of normal work." }
+      ]
+    },
+    {
+      "id": "provenance",
+      "title": "Where a fact came from",
+      "question": "Does a saved note or record show which app, person, file, or run created it?",
+      "levels": [
+        { "score": 0, "label": "Anonymous", "description": "Stored snippets carry no record of who wrote them, when they were saved, or what source backed them." },
+        { "score": 1, "label": "Timestamps only", "description": "Entries carry a date or edit time, but not the originating app, file path, or reference." },
+        { "score": 2, "label": "Author and timestamp", "description": "Every entry records both when it was written and which person or app created it." },
+        { "score": 3, "label": "Full source trail", "description": "Every entry records author, timestamp, and a link or path back to the underlying file, thread, or commit." }
+      ]
+    },
+    {
+      "id": "freshness",
+      "title": "Freshness",
+      "question": "Can you tell when time-sensitive facts or decisions need a review before an app acts on stale context?",
+      "levels": [
+        { "score": 0, "label": "No signal", "description": "Old facts sit beside current ones with no date or signal showing when they expire." },
+        { "score": 1, "label": "Dates in prose", "description": "Notes sometimes include absolute dates in free text, but nothing flags when a review is due." },
+        { "score": 2, "label": "Review dates tracked", "description": "Time-sensitive items carry explicit review dates that are surfaced when due." },
+        { "score": 3, "label": "Active review loop", "description": "Due reviews are surfaced automatically in summaries or check-ins and updated or retired promptly." }
+      ]
+    },
+    {
+      "id": "correction_history",
+      "title": "Correction with history",
+      "question": "When a decision changes, can you supersede the old record without losing why it changed?",
+      "levels": [
+        { "score": 0, "label": "Silent overwrite", "description": "Edits replace old text in place or leave contradicting notes side by side with no clear current answer." },
+        { "score": 1, "label": "Manual archiving", "description": "People move outdated files or notes into an archive folder by hand." },
+        { "score": 2, "label": "Versioned history", "description": "Changes keep prior versions in version control or revision logs so past states can be inspected." },
+        { "score": 3, "label": "Atomic superseding", "description": "A replacement record atomically marks the prior one superseded so searches return only live truth while preserving full history." }
+      ]
+    },
+    {
+      "id": "work_without_chat",
+      "title": "Work without a chat",
+      "question": "Can scheduled checks, incoming webhooks, or unattended runs update your shared state while no chat window is open?",
+      "levels": [
+        { "score": 0, "label": "Chat-bound", "description": "Nothing runs unless a person sits in an interactive session and prompts an app." },
+        { "score": 1, "label": "Local scripts only", "description": "Scheduled jobs run only on a laptop or server you keep awake and maintain yourself." },
+        { "score": 2, "label": "Hosted triggers", "description": "Schedules or webhooks capture events into storage, waiting for a person to open a chat later." },
+        { "score": 3, "label": "Budgeted unattended runs", "description": "Schedules, webhook inboxes, and cap-limited background runs act on events and write results back to shared storage." }
+      ]
+    },
+    {
+      "id": "agent_handoffs",
+      "title": "Handing work between agents",
+      "question": "Can one AI app post a task or artifact and another pick it up cleanly without human copy-paste?",
+      "levels": [
+        { "score": 0, "label": "Human router", "description": "A person copies prompts and outputs between apps at every step." },
+        { "score": 1, "label": "Shared files only", "description": "Apps read the same folder or document, but have no task states, claims, or notifications." },
+        { "score": 2, "label": "Structured queue", "description": "Tasks have explicit statuses and owners in a shared board or tracker that connected apps read and update." },
+        { "score": 3, "label": "Atomic handoffs with wake rules", "description": "Connected apps and background workers claim tasks atomically, leave artifacts and replies, and trigger the next worker with loop guards." }
+      ]
+    },
+    {
+      "id": "ownership_exit",
+      "title": "Ownership and exit",
+      "question": "Do you own the data in plain formats and can you export or leave cleanly without losing history?",
+      "levels": [
+        { "score": 0, "label": "Locked in", "description": "Memory is opaque inside a vendor product with no full export of raw records and files." },
+        { "score": 1, "label": "Partial export", "description": "Text exports exist, but attachments, version history, or metadata are lost on export." },
+        { "score": 2, "label": "Full archive export", "description": "A single export downloads all structured records, databases, and files in standard open formats." },
+        { "score": 3, "label": "Plain formats and clean exit", "description": "Data lives in plain Markdown, JSON, SQLite, or files with one-click full archive export, undo protection, and clean deletion." }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "Safety",
+      "question": "Are secrets kept out of notes and prompts, stored text treated as untrusted data, and spending capped?",
+      "levels": [
+        { "score": 0, "label": "No boundaries", "description": "API keys sit in plain notes, every tool has full write access, and there are no spending limits." },
+        { "score": 1, "label": "Ad hoc care", "description": "People try not to paste secrets and watch their own bills, without technical enforcement." },
+        { "score": 2, "label": "Scoped access and caps", "description": "Separate read and write permissions, scoped keys, and spending caps limit blast radius." },
+        { "score": 3, "label": "Defense in depth", "description": "Sealed secrets never reach models, secret-like saves are refused, stored text is marked untrusted data, and hard per-key and per-agent caps enforce limits." }
+      ]
+    }
+  ],
+  "self_assessment": {
+    "subject": "XOR (System of Reason)",
+    "checked_date": "2026-12-16",
+    "total": 25,
+    "tier": "substrate",
+    "scores": {
+      "reach_across_apps": 3,
+      "capture_when_decided": 3,
+      "provenance": 3,
+      "freshness": 2,
+      "correction_history": 3,
+      "work_without_chat": 3,
+      "agent_handoffs": 3,
+      "ownership_exit": 3,
+      "safety": 2
+    },
+    "known_gaps": [
+      "Accounts are single-owner today: sharing a live workspace with other people (beyond shared pages and comments) is not built yet.",
+      "Deleting a source file or note does not automatically find and delete summaries or notes that were derived from it.",
+      "Freshness review dates are surfaced on reads and in the web UI, rather than running an automatic review sweep out of the box.",
+      "Background agents in a project with a Board can read, post, reply, claim, renew, settle, and label threads under their own identity with loop guards, while approving proposals, deleting threads, canceling or reopening, and changing wake rules remain human-only.",
+      "Background-agent notes access is controlled by a per-agent owner switch (off by default, human-only) and is read-only (list and get; agents cannot save, replace, or forget saved notes)."
+    ]
+  }
+}
