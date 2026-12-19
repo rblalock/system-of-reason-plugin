@@ -72,7 +72,7 @@ This copies the skills only. Connect the MCP server in your agent as well (`http
 
 ## Where notes go
 
-Notes are rows in a table called `notes` in the default database of a project called `memory` in your account. You can see them at https://systemofreason.com/account, change the place in your own agent instructions, and delete them at any time. Deleted things can be restored for 7 days.
+Agents discover your existing notes database first by calling `my_stuff` with no project filter and checking `defaults.notes`, then inspecting it with `sql_read` (`op: "notes_status"`). Existing notes databases stay where they are (older accounts often use project `shared`, database `memory`); new accounts use the `notes` table in the `default` database of project `memory` only when no notes database exists yet. You can see notes at https://systemofreason.com/account, change the place in your own agent instructions, and delete them at any time. Deleted things can be restored for 7 days.
 
 ## When the skills act
 
